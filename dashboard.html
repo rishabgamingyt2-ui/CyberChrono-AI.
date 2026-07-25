@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberChrono AI Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <header style="background:#111827;padding:18px 30px;border-bottom:2px solid #2563EB;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;">
+    <h2 style="margin:0;color:#60A5FA;">🛡 CyberChrono AI</h2>
+
+    <div>
+        <a href="dashboard.html" style="color:white;text-decoration:none;margin:0 15px;">Dashboard</a>
+        <a href="cases.html" style="color:white;text-decoration:none;margin:0 15px;">Cases</a>
+        <a href="investigation.html" style="color:white;text-decoration:none;margin:0 15px;">Investigation</a>
+        <a href="result.html" style="color:white;text-decoration:none;margin:0 15px;">Report</a>
+    </div>
+</header>
+
+    <div class="dashboard">
+
+        <h1>🛡 CyberChrono AI Dashboard</h1>
+
+        <p>Welcome Investigator 👋</p>
+
+        <div class="alert-box">
+
+            <h3>🚨 Live Threat Monitoring</h3>
+
+            <p>
+                System Status :
+                <span class="live-status">
+                    ACTIVE SCANNING...
+                </span>
+            </p>
+
+            <p>
+                Detected Threats :
+                <b>3</b>
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2 id="cases">0</h2>
+                <p>Cases Solved</p>
+            </div>
+
+            <div class="card">
+                <h2 id="accuracy">98%</h2>
+                <p>AI Accuracy</p>
+            </div>
+
+            <div class="card">
+                <h2 id="threat">Low</h2>
+                <p>Threat Level</p>
+            </div>
+
+            <div class="card">
+                <h2 id="score">0%</h2>
+                <p>Last Investigation</p>
+            </div>
+
+        </div>
+
+        <br>
+
+        <button onclick="window.location.href='cases.html'">
+            🔍 Start New Investigation
+        </button>
+
+        <br><br>
+
+        <button onclick="window.location.href='index.html'">
+            🚪 Logout
+        </button>
+
+        <h2>📊 Cyber Threat Analytics</h2>
+
+        <div class="chart-container">
+
+            <div class="chart-bar">
+                <div class="bar" id="phishingBar"></div>
+                <p>Phishing</p>
+            </div>
+
+            <div class="chart-bar">
+                <div class="bar" id="malwareBar"></div>
+                <p>Malware</p>
+            </div>
+
+            <div class="chart-bar">
+                <div class="bar" id="breachBar"></div>
+                <p>Data Breach</p>
+            </div>
+
+            <div class="chart-bar">
+                <div class="bar" id="insiderBar"></div>
+                <p>Insider Threat</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer style="background:#111827;color:#94A3B8;text-align:center;padding:20px;margin-top:40px;">
+    CyberChrono AI © 2026 | Interactive Incident Timeline Reconstructor
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

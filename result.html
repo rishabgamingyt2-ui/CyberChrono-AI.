@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberChrono AI - Investigation Result</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/result.css">
+
+</head>
+
+<body>
+    <header style="background:#111827;padding:18px 30px;border-bottom:2px solid #2563EB;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;">
+    <h2 style="margin:0;color:#60A5FA;">🛡 CyberChrono AI</h2>
+
+    <div>
+        <a href="dashboard.html" style="color:white;text-decoration:none;margin:0 15px;">Dashboard</a>
+        <a href="cases.html" style="color:white;text-decoration:none;margin:0 15px;">Cases</a>
+        <a href="investigation.html" style="color:white;text-decoration:none;margin:0 15px;">Investigation</a>
+        <a href="result.html" style="color:white;text-decoration:none;margin:0 15px;">Report</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- ==========================
+         HEADER
+    =========================== -->
+
+    <header>
+
+        <h1>🏆 Investigation Result</h1>
+
+        <p>
+            CyberChrono AI has completed the digital forensic analysis.
+            Review your investigation report below.
+        </p>
+
+    </header>
+
+    <!-- ==========================
+         RESULT SUMMARY
+    =========================== -->
+
+    <section class="dashboard">
+
+        <div class="timer">
+
+            <h3>📂 Case Name</h3>
+
+            <div id="caseReport">
+                Loading...
+            </div>
+
+        </div>
+
+        <div class="progress">
+
+            <h3>🎯 Investigation Accuracy</h3>
+
+            <div id="score">
+                0%
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ==========================
+         RISK METER
+    =========================== -->
+
+    <section>
+
+        <h2>⚠ Risk Meter</h2>
+
+        <progress
+            id="riskBar"
+            max="100"
+            value="0"
+            style="width:100%;height:25px;">
+        </progress>
+
+    </section>
+
+    <br>
+
+    <!-- ==========================
+         REPORT TABLE
+    =========================== -->
+
+    <section>
+
+        <h2>📑 AI Investigation Report</h2>
+
+        <table class="report-table">
+
+            <tr>
+                <td><strong>Case Name</strong></td>
+                <td id="reportCase"></td>
+            </tr>
+
+            <tr>
+                <td><strong>Threat Level</strong></td>
+                <td id="threatReport"></td>
+            </tr>
+
+            <tr>
+                <td><strong>Attack Type</strong></td>
+                <td>Cyber Attack</td>
+            </tr>
+
+            <tr>
+                <td><strong>Entry Point</strong></td>
+                <td>Email / Network</td>
+            </tr>
+
+            <tr>
+                <td><strong>Evidence Analysed</strong></td>
+                <td>6 Digital Evidence Items</td>
+            </tr>
+
+            <tr>
+                <td><strong>Timeline Status</strong></td>
+                <td id="timelineStatus"></td>
+            </tr>
+
+            <tr>
+                <td><strong>Recommendation</strong></td>
+                <td>
+                    Enable MFA,
+                    Reset Password,
+                    Scan Endpoints,
+                    Block Suspicious IP,
+                    Train Users Against Phishing
+                </td>
+            </tr>
+
+        </table>
+
+    </section>
+
+    <br>
+
+    <!-- ==========================
+         RESULT MESSAGE
+    =========================== -->
+
+    <section>
+
+        <div class="result-box">
+
+            <h2 id="resultTitle">
+                Investigation Completed
+            </h2>
+
+            <p id="message">
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <br>
+
+    <!-- ==========================
+         ACTION BUTTONS
+    =========================== -->
+
+    <section class="submit-section">
+
+        <button onclick="restartInvestigation()">
+            🔄 Investigate Again
+        </button>
+
+        <br><br>
+
+        <button onclick="goDashboard()">
+            🏠 Dashboard
+        </button>
+
+        <br><br>
+
+        <button onclick="downloadReport()">
+            📄 Download Report
+        </button>
+
+    </section>
+
+    <br><br>
+    <script>
+
+// ================================
+// LOAD INVESTIGATION RESULT
+// ================================
+
+const percentage =
+    Number(localStorage.getItem("investigationPercentage")) || 0;
+
+const score =
+    Number(localStorage.getItem("investigationScore")) || 0;
+
+const caseName =
+    localStorage.getItem("caseName") || "Phishing Attack";
+
+document.getElementById("caseReport").innerHTML = caseName;
+document.getElementById("reportCase").innerHTML = caseName;
+
+document.getElementById("score").innerHTML =
+    percentage + "%";
+
+document.getElementById("riskBar").value = percentage;
+
+// ================================
+// THREAT LEVEL
+// ================================
+
+let threat = "";
+let status = "";
+let message = "";
+
+if (percentage == 100) {
+
+    threat = "Low";
+    status = "Successfully Reconstructed";
+
+    message =
+        "🏆 Excellent! You successfully reconstructed the complete cyber attack timeline.";
+
+}
+else if (percentage >= 70) {
+
+    threat = "Medium";
+    status = "Partially Correct";
+
+    message =
+        "✅ Good investigation. Most attack stages were correctly reconstructed.";
+
+}
+else {
+
+    threat = "High";
+    status = "Investigation Failed";
+
+    message =
+        "❌ The attack timeline was reconstructed incorrectly. Review the evidence and try again.";
+
+}
+
+document.getElementById("threatReport").innerHTML = threat;
+document.getElementById("timelineStatus").innerHTML = status;
+document.getElementById("message").innerHTML = message;
+
+
+// ================================
+// BUTTONS
+// ================================
+
+function restartInvestigation(){
+
+    window.location.href = "investigation.html";
+
+}
+
+function goDashboard(){
+
+    window.location.href = "dashboard.html";
+
+}
+
+
+// ================================
+// DOWNLOAD REPORT
+// ================================
+
+function downloadReport(){
+
+    const report = `
+==========================================
+      CyberChrono AI Investigation Report
+==========================================
+
+Case Name      : ${caseName}
+
+Accuracy       : ${percentage}%
+
+Score          : ${score}/6
+
+Threat Level   : ${threat}
+
+Timeline Status: ${status}
+
+Recommendation :
+- Enable Multi-Factor Authentication
+- Reset Compromised Passwords
+- Scan Systems for Malware
+- Block Suspicious IP Addresses
+- Conduct Security Awareness Training
+
+Generated by CyberChrono AI
+`;
+
+    const blob = new Blob([report], {type:"text/plain"});
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "CyberChrono_Report.txt";
+
+    link.click();
+
+}
+
+</script>
+
+<!-- ===========================
+     JAVASCRIPT FILES
+=========================== -->
+
+<script src="js/storage.js"></script>
+<script src="js/score.js"></script>
+<script src="js/result.js"></script>
+<script src="js/pdf.js"></script>
+
+</main>
+
+<footer style="background:#111827;color:#94A3B8;text-align:center;padding:20px;margin-top:40px;">
+    CyberChrono AI © 2026 | Interactive Incident Timeline Reconstructor
+</footer>
+
+</body>
+</html>

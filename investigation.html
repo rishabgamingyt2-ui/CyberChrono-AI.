@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberChrono AI - Investigation</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/timeline.css">
+</head>
+
+<body>
+    <header style="background:#111827;padding:18px 30px;border-bottom:2px solid #2563EB;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;">
+    <h2 style="margin:0;color:#60A5FA;">🛡 CyberChrono AI</h2>
+
+    <div>
+        <a href="dashboard.html" style="color:white;text-decoration:none;margin:0 15px;">Dashboard</a>
+        <a href="cases.html" style="color:white;text-decoration:none;margin:0 15px;">Cases</a>
+        <a href="investigation.html" style="color:white;text-decoration:none;margin:0 15px;">Investigation</a>
+        <a href="result.html" style="color:white;text-decoration:none;margin:0 15px;">Report</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <h1>🛡 CyberChrono AI Investigation</h1>
+
+        <p>
+            Analyze the collected evidence and reconstruct the cyber attack
+            timeline in the correct order.
+        </p>
+
+    </header>
+
+    <!-- =========================
+         TIMER & PROGRESS
+    ========================== -->
+
+    <div class="dashboard">
+
+        <div class="timer">
+
+            <h3>⏰ Investigation Timer</h3>
+
+            <div id="timer">
+                10:00
+            </div>
+
+        </div>
+
+        <div class="progress">
+
+            <h3>📈 Investigation Progress</h3>
+
+            <div id="progress-text">
+                0%
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         CASE DETAILS
+    ========================== -->
+
+    <section>
+
+        <h2 id="caseTitle">
+            Cyber Investigation Case
+        </h2>
+
+        <p style="color:#22c55e;font-weight:bold;margin-top:10px;">
+            AI Status : Collecting Digital Evidence...
+        </p>
+
+    </section>
+
+    <br>
+
+    <!-- =========================
+         HACKER LOCATION
+    ========================== -->
+
+    <section>
+
+        <h2>🌍 Threat Intelligence</h2>
+
+        <div class="evidence-container">
+
+            <div class="evidence-card" draggable="false">
+
+                <div>
+
+                    <strong>IP Address</strong>
+
+                    <br><br>
+
+                    185.201.10.25
+
+                    <br><br>
+
+                    Moscow, Russia
+
+                </div>
+
+            </div>
+
+            <div class="evidence-card" draggable="false">
+
+                <div>
+
+                    <strong>Threat Level</strong>
+
+                    <br><br>
+
+                    HIGH
+
+                    <br><br>
+
+                    Active Session
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <br>
+
+    <!-- =========================
+         EVIDENCE SECTION
+    ========================== -->
+
+    <section class="evidence-section">
+
+        <h2>📂 Evidence Gallery</h2>
+
+        <div class="evidence-container">
+
+            <div class="evidence-card"
+                 id="card1"
+                 draggable="true">
+
+                📧 Phishing Email
+
+            </div>
+
+            <div class="evidence-card"
+                 id="card2"
+                 draggable="true">
+
+                🌐 Login Logs
+
+            </div>
+
+            <div class="evidence-card"
+                 id="card3"
+                 draggable="true">
+
+                🔑 Hacker Login
+
+            </div>
+
+            <div class="evidence-card"
+                 id="card4"
+                 draggable="true">
+
+                💻 Malware Installed
+
+            </div>
+
+            <div class="evidence-card"
+                 id="card5"
+                 draggable="true">
+
+                📁 Data Exfiltration
+
+            </div>
+
+            <div class="evidence-card"
+                 id="card6"
+                 draggable="true">
+
+                🌍 Suspicious IP Address
+
+            </div>
+
+        </div>
+
+    </section>
+        <!-- =========================
+         TIMELINE SECTION
+    ========================== -->
+
+    <section class="timeline-section">
+
+        <h2>⏳ Reconstruct the Attack Timeline</h2>
+
+        <p style="margin-bottom:20px;color:#94a3b8;">
+            Drag each evidence card into the correct timeline slot.
+        </p>
+
+        <div class="timeline-container">
+
+            <div class="timeline-slot">
+                <strong>Step 1</strong>
+                <p>Drop Evidence Here</p>
+            </div>
+
+            <div class="timeline-slot">
+                <strong>Step 2</strong>
+                <p>Drop Evidence Here</p>
+            </div>
+
+            <div class="timeline-slot">
+                <strong>Step 3</strong>
+                <p>Drop Evidence Here</p>
+            </div>
+
+            <div class="timeline-slot">
+                <strong>Step 4</strong>
+                <p>Drop Evidence Here</p>
+            </div>
+
+            <div class="timeline-slot">
+                <strong>Step 5</strong>
+                <p>Drop Evidence Here</p>
+            </div>
+
+            <div class="timeline-slot">
+                <strong>Step 6</strong>
+                <p>Drop Evidence Here</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         SUBMIT BUTTON
+    ========================== -->
+
+    <section class="submit-section">
+
+        <button id="submit-btn">
+            ✅ Submit Investigation
+        </button>
+
+    </section>
+
+    <br><br>
+
+    <!-- =========================
+         AI ASSISTANT
+    ========================== -->
+
+    <section>
+
+        <h2>🤖 CyberChrono AI Assistant</h2>
+
+        <div style="
+            background:#1e293b;
+            padding:20px;
+            border-radius:12px;
+            margin-top:15px;">
+
+            <div id="chatBox">
+
+                <p>
+                    <strong>AI:</strong>
+                    Welcome Investigator! Arrange the evidence in the correct
+                    order to reconstruct the cyber attack timeline.
+                </p>
+
+            </div>
+
+            <br>
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask about malware, phishing, IP address..."
+                style="
+                    width:100%;
+                    padding:12px;
+                    border-radius:8px;
+                    border:none;
+                    margin-bottom:10px;
+                ">
+
+            <button
+                style="
+                    width:100%;
+                    padding:12px;
+                    border:none;
+                    border-radius:8px;
+                    background:#2563eb;
+                    color:white;
+                    cursor:pointer;">
+
+                Send
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <br><br>
+
+</main>
+
+<footer style="background:#111827;color:#94A3B8;text-align:center;padding:20px;margin-top:40px;">
+    CyberChrono AI © 2026 | Interactive Incident Timeline Reconstructor
+</footer>
+
+<!-- ======================================
+     PAGE SCRIPT
+======================================= -->
+
+<script>
+
+// Display selected case
+const caseTitle = document.getElementById("caseTitle");
+
+const selectedCase =
+    localStorage.getItem("caseName") || "Phishing Attack";
+
+caseTitle.innerHTML =
+    "🛡 Investigation : " + selectedCase;
+
+
+// ======================================
+// Simple AI Assistant
+// ======================================
+
+function sendMessage() {
+
+    const input = document.getElementById("userInput");
+
+    const chatBox = document.getElementById("chatBox");
+
+    const message = input.value.trim();
+
+    if(message==="") return;
+
+    chatBox.innerHTML +=
+        "<p><b>You:</b> " + message + "</p>";
+
+    let reply =
+        "I can help you analyse evidence, malware, phishing emails and suspicious IP addresses.";
+
+    const lower = message.toLowerCase();
+
+    if(lower.includes("ip")){
+
+        reply =
+        "Suspicious IP: 185.201.10.25 (Moscow, Russia).";
+
+    }
+
+    else if(lower.includes("malware")){
+
+        reply =
+        "Malware was installed after the attacker gained access.";
+
+    }
+
+    else if(lower.includes("email")){
+
+        reply =
+        "The phishing email is the initial attack vector.";
+
+    }
+
+    else if(lower.includes("timeline")){
+
+        reply =
+        "Arrange the evidence in chronological order from initial compromise to data theft.";
+
+    }
+
+    chatBox.innerHTML +=
+        "<p><b>AI:</b> " + reply + "</p>";
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    input.value = "";
+
+}
+
+document
+.getElementById("userInput")
+.addEventListener("keypress",function(e){
+
+    if(e.key==="Enter"){
+
+        sendMessage();
+
+    }
+
+});
+
+</script>
+
+<!-- ======================================
+     JAVASCRIPT FILES
+======================================= -->
+
+<script src="js/app.js"></script>
+<script src="js/dragdrop.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/validate.js"></script>
+
+</body>
+</html>
